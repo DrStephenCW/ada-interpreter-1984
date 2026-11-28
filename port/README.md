@@ -137,6 +137,12 @@ marked `port:` in the code. To regenerate from the tape:
   - A VAX 32-bit float is the top half of a 64-bit double, so code that
     passed one where the other was expected printed nearly the right value.
     Three places that print reals now reinterpret the bits.
+- **One crash fixed.** A blank line parses to no command, and
+  `enter_list` (rebuilt exactly from the 1984 binary) stored that null
+  command in the history list. The next command then wrote through a null
+  pointer, so two blank lines in a row crashed Arcturus. The port now
+  skips blank lines there. The 1984 VAX code has the same flaw. Whether
+  it crashed on the VAX hasn't been checked.
 - **Things that can't work here.**
   - Loading compiled VAX object files reports "not supported".
   - Saving and restoring a memory image (`save;`, `restore;` and
