@@ -23,6 +23,11 @@ nodep list_head, list_tail;	/* every command typed, for dump_history */
 enter_list(p)
 nodep p;
 {
+	/* port: a blank line parses to no command (p == null).  The 1984
+	   code stored it anyway, so the next command wrote through a null
+	   list_tail and two blank lines in a row crashed.  Skip them. */
+	if (p == null)
+		return;
 	if (list_head == null)
 		list_head = p;
 	else
