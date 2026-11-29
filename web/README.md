@@ -25,6 +25,12 @@ SYSROOT=... BUILTINS=... WASM_OPT=... ./build.sh
 python3 make_page.py
 ```
 
+On Ubuntu 24.04, `apt install clang-18 lld-18 llvm-18 libclang-rt-18-dev-wasm32
+binaryen` provides everything except the sysroot. Ubuntu's `wasi-libc` has
+no setjmp, so build wasi-libc from source with CMake (`-DSETJMP=ON`), then
+put `/usr/lib/llvm-18/bin` first on `PATH` when running `build.sh`. The
+page as of the blank-line fix was built this way, with binaryen 108.
+
 How it works, and what it took:
 
 - **One signature for indirect calls.** The K&R code calls functions through
